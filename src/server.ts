@@ -4,12 +4,10 @@ import cors from "cors";
 import dotenv from "dotenv";
 import { connectDB, sequelize } from "./config/db";
 import userRoutes from "./routes/userRoutes";
-
+import homeRoutes from "./routes/homeRoutes";
 dotenv.config();
-
 const app = express();
 const PORT = process.env.PORT || 3000;
-
 app.use(helmet());
 app.use(
     cors({
@@ -26,6 +24,8 @@ app.get("/", (req, res) => {
     res.json({ message: "Server is running smoothly with MySQL and Sequelize." });
 });
 
+app.use("/api/home", homeRoutes);
+
 // CRUD API Routes for User
 app.use("/api/users", userRoutes);
 
@@ -33,10 +33,8 @@ app.use("/api/users", userRoutes);
 const startServer = async () => {
     try {
         await connectDB();
-        // Sync models with database
         await sequelize.sync({ alter: true });
         console.log("✅ Models synchronized with database.");
-
         app.listen(PORT, () => {
             console.log(`🚀 Server started on port ${PORT}`);
         });
@@ -46,3 +44,6 @@ const startServer = async () => {
 };
 
 startServer();
+
+
+

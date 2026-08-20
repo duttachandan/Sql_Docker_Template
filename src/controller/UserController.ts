@@ -6,7 +6,6 @@ export class UserController {
     async createUser(req: Request, res: Response): Promise<void> {
         try {
             const { name, email, role } = req.body;
-
             if (!name || !email) {
                 res.status(400).json({
                     success: false,
@@ -14,7 +13,6 @@ export class UserController {
                 });
                 return;
             }
-
             const existingUser = await User.findOne({ where: { email } });
             if (existingUser) {
                 res.status(400).json({
@@ -23,7 +21,6 @@ export class UserController {
                 });
                 return;
             }
-
             const newUser = await User.create({ name, email, role });
             res.status(201).json({
                 success: true,
@@ -39,7 +36,6 @@ export class UserController {
             });
         }
     }
-
     // 2. Read all users or single user by ID (READ)
     async getAllUsers(req: Request, res: Response): Promise<void> {
         try {
@@ -58,7 +54,6 @@ export class UserController {
             });
         }
     }
-
     async getUserById(req: Request, res: Response): Promise<void> {
         try {
             const idParam = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
@@ -95,7 +90,6 @@ export class UserController {
             });
         }
     }
-
     // 3. Update user by ID (UPDATE)
     async updateUser(req: Request, res: Response): Promise<void> {
         try {
@@ -140,7 +134,6 @@ export class UserController {
             });
         }
     }
-
     // 4. Delete user by ID (DELETE)
     async deleteUser(req: Request, res: Response): Promise<void> {
         try {
@@ -182,3 +175,6 @@ export class UserController {
 }
 
 export const userController = new UserController();
+
+
+
